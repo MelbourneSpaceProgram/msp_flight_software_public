@@ -89,3 +89,11 @@ TEST(LithiumAckParse, TestFailGetConfigAckParse) {
     CHECK_FALSE(get_config.GetReplyPayloadSize() ==
                 LithiumUtils::GetPayloadSize(invalid_size));
 }
+
+TEST(LithiumAckParse, TestTruncatedAndNullBuffers) {
+    byte valid_hdr[8] = {0x48, 0x65, 0x20, 0x01, 0x0a, 0x0a, 0x35, 0xa1};
+    CHECK_FALSE(LithiumUtils::IsValidHeader(nullptr, 8));
+    CHECK_FALSE(LithiumUtils::IsValidHeader(valid_hdr, 0));
+    CHECK_FALSE(LithiumUtils::IsValidHeader(valid_hdr, 7));
+    CHECK(LithiumUtils::IsValidHeader(valid_hdr, 8));
+}

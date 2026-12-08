@@ -3,6 +3,13 @@
 #include <src/util/data_types.h>
 
 bool LithiumUtils::IsValidHeader(const byte* received) {
+    return IsValidHeader(received, 8);
+}
+
+bool LithiumUtils::IsValidHeader(const byte* received, uint16_t buffer_len) {
+    if (received == nullptr || buffer_len < 8) {
+        return false;
+    }
     // Check sync chars
     if (!(received[0] == Lithium::kSyncCharOne &&
           received[1] == Lithium::kSyncCharTwo)) {
@@ -48,7 +55,7 @@ uint16_t LithiumUtils::GetPayloadSize(const byte* header) {
     if (header[4] == 0xff && header[5] == 0xff) {
         return 0;
     }
-    return (static_cast<uint16_t>(header[4] << 8) | header[5]);
+    return ((static_cast<uint16_t>(header[4]) << 8) | static_cast<uint16_t>(header[5]));
 }
 
 // Documentation on building a Lithium checksum can be found in the the Radio
